@@ -146,6 +146,15 @@ async function resolveGooglePhotoMediaCollection({ apiKey, photos, fetchImpl }) 
 		.map((result) => result.value);
 }
 
+async function getGoogleErrorMessage(response) {
+	try {
+		const payload = await response.json();
+		return payload?.error?.message || payload?.error_message || '';
+	} catch {
+		return '';
+	}
+}
+
 async function fetchPlacesReviews({ apiKey, placeId, fetchImpl }) {
 	const response = await fetchImpl(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`, {
 		headers: {
@@ -155,7 +164,8 @@ async function fetchPlacesReviews({ apiKey, placeId, fetchImpl }) {
 	});
 
 	if (!response.ok) {
-		throw new Error(`Place details request failed with ${response.status}`);
+		const errorMessage = await getGoogleErrorMessage(response);
+		throw new Error(`Place details request failed with ${response.status}${errorMessage ? `: ${errorMessage}` : ''}`);
 	}
 
 	const place = await response.json();
@@ -188,14 +198,16 @@ async function fetchNewestReviews({ apiKey, placeId, fetchImpl }) {
 
 	const response = await fetchImpl(requestUrl.toString());
 
-	if (!response.ok) {
-		throw new Error(`Legacy place details request failed with ${response.status}`);
-	}
-
 	const payload = await response.json();
 
+	if (!response.ok) {
+		const errorMessage = payload?.error?.message || payload?.error_message || '';
+		throw new Error(`Legacy place details request failed with ${response.status}${errorMessage ? `: ${errorMessage}` : ''}`);
+	}
+
 	if (payload.status !== 'OK') {
-		throw new Error(`Legacy place details request failed with ${payload.status || 'unknown status'}`);
+		const errorMessage = payload.error_message || '';
+		throw new Error(`Legacy place details request failed with ${payload.status || 'unknown status'}${errorMessage ? `: ${errorMessage}` : ''}`);
 	}
 
 	const place = payload.result || {};
@@ -239,7 +251,13 @@ export async function fetchForagersGoogleReviews({
 	]);
 
 	if (placesResult.status === 'rejected' && newestResult.status === 'rejected') {
-		throw placesResult.reason;
+		const placesError = placesResult.reason instanceof Error
+			? placesResult.reason.message
+			: String(placesResult.reason);
+		const newestError = newestResult.reason instanceof Error
+			? newestResult.reason.message
+			: String(newestResult.reason);
+		throw new Error(`${placesError}; ${newestError}`);
 	}
 
 	const placesPayload = placesResult.status === 'fulfilled' ? placesResult.value : { reviews: [], photos: [], url: '' };

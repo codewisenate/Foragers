@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeGooglePlacePhotos } from './google-reviews.mjs';
+import { fetchForagersGoogleReviews, normalizeGooglePlacePhotos } from './google-reviews.mjs';
 
 test('normalizeGooglePlacePhotos returns an empty array for missing photo data', () => {
 	assert.deepEqual(normalizeGooglePlacePhotos(null), []);
@@ -43,4 +43,39 @@ test('normalizeGooglePlacePhotos limits the returned collection', () => {
 
 	assert.equal(normalizeGooglePlacePhotos(photos).length, 10);
 	assert.equal(normalizeGooglePlacePhotos(photos, { limit: 3 }).length, 3);
+});
+
+test('fetchForagersGoogleReviews includes upstream error messages when both requests fail', async () => {
+	await assert.rejects(
+		fetchForagersGoogleReviews({
+			apiKey: 'test-key',
+			fetchImpl: async (requestUrl) => {
+				if (requestUrl.startsWith('https://places.googleapis.com/')) {
+					return {
+						ok: false,
+						status: 403,
+						json: async () => ({
+							error: {
+								message: 'The caller does not have permission',
+							},
+						}),
+					};
+				}
+
+				return {
+					ok: true,
+					status: 200,
+					json: async () => ({
+						status: 'REQUEST_DENIED',
+						error_message: 'You must enable Billing on the Google Cloud Project.',
+					}),
+				};
+			},
+		}),
+		error => {
+			assert.match(error.message, /The caller does not have permission/);
+			assert.match(error.message, /You must enable Billing on the Google Cloud Project/);
+			return true;
+		}
+	);
 });
