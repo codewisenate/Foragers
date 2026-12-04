@@ -75,3 +75,41 @@ The Last Chance Market is your final opportunity of the year to shop local befor
 
 Saturday | 10am – 4pm  
 Sunday | 10am – 3pm
+
+# Sip, Shop & Bee Merry
+@eyebrow: December 19–20, 2026
+@where: Foragers Meadery
+@address: 801 Leek Rd, Roberts Creek, BC
+@link: https://artsinthehood.ca/last-chance-market/
+@active: 2026-12-19..2026-12-20
+
+Enjoy a complimentary glass of mulled apple cider or treat yourself to a glass of mead while shopping for your last minute gifts.  
+
+Saturday | Noon – 4pm  
+Sunday | Noon – 4pm
+
+
+# Christmas Dinners
+@eyebrow: December 23–24, 2026
+@where: Foragers Meadery
+@address: 801 Leek Rd, Roberts Creek, BC
+@link: https://foragersmead.ca/on-the-table#christmas
+@active: 2026-12-23..2026-12-24
+
+Enjoy an effortless Christmas Dinner at Foragers. Our fixed menu includes 4 courses and a signature holiday cocktail for $135pp.
+
+Book online. Your reservation will be confirmed once prepayment is received.
+Tables of 2 or 4 only. E-transfers accepted at info@foragersmead.ca. Tables are transferable and non-refundable.
+
+# New Years Dinner
+@eyebrow: December 31, 2026
+@where: Foragers Meadery
+@address: 801 Leek Rd, Roberts Creek, BC
+@link: https://foragersmead.ca/on-the-table#newyears
+@active: 2026-12-12..2026-12-13
+
+Chef MacIsaac is pulling out all of the stops:  wagyu beef, truffle, caviar... Come and celebrate with dinner at its finest at Foragers.  
+Our fixed menu includes 6 courses and a signature bubbly cocktail for $175pp.
+
+Book online. Your reservation will be confirmed once prepayment is received.
+Tables of 2 or 4 only. E-transfers accepted at info@foragersmead.ca. Tables are transferable and non-refundable.
