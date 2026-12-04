@@ -99,6 +99,7 @@ Sunday | Noon – 4pm
 Enjoy an effortless Christmas Dinner at Foragers. Our fixed menu includes 4 courses and a signature holiday cocktail for $135pp.
 
 Book online. Your reservation will be confirmed once prepayment is received.
+
 Tables of 2 or 4 only. E-transfers accepted at info@foragersmead.ca. Tables are transferable and non-refundable.
 
 # New Years Dinner
@@ -112,4 +113,5 @@ Chef MacIsaac is pulling out all of the stops:  wagyu beef, truffle, caviar... C
 Our fixed menu includes 6 courses and a signature bubbly cocktail for $175pp.
 
 Book online. Your reservation will be confirmed once prepayment is received.
+
 Tables of 2 or 4 only. E-transfers accepted at info@foragersmead.ca. Tables are transferable and non-refundable.
